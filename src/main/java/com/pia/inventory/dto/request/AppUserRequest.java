@@ -1,0 +1,30 @@
+package com.pia.inventory.dto.request;
+
+import com.pia.inventory.enums.Role;
+import jakarta.validation.constraints.*;
+
+public record AppUserRequest(
+        @NotBlank(message = "First name cannot be blank")
+        @Size(min = 2, max = 100, message = "First name must be between 2 and 100 characters")
+        String firstName,
+
+        @NotBlank(message = "Last name cannot be blank")
+        @Size(min = 2, max = 100, message = "Last name must be between 2 and 100 characters")
+        String lastName,
+
+        @NotBlank(message = "Email cannot be blank")
+        @Email(message = "Please provide a valid email address")
+        String email,
+
+        @NotBlank(message = "Username cannot be blank")
+        @Size(min = 3, max = 50, message = "Username must be between 3 and 50 characters")
+        @Pattern(regexp = "^[a-zA-Z0-9_-]+$", message = "Username can only contain letters, numbers, hyphens, and underscores")
+        String username,
+
+        @NotBlank(message = "Password cannot be blank")
+        @Size(min = 8, message = "Password must be at least 8 characters")
+        String password,
+
+        @NotNull(message = "Role must be selected")
+        Role role
+) {}
